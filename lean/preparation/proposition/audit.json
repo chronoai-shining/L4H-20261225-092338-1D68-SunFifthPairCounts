@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A coordinate may equal zero; in particular the all-zero tuple is in the domain.",
+      "clause": "domain",
+      "conclusion": "Every admissible witness uses precisely the four coordinate domains of the source.",
+      "definitions": "Nat is the nonnegative integers, and the nested product records exactly four entries.",
+      "dependencies": "The encoding only needs natural numbers and ordered finite products.",
+      "hypotheses": "Nonnegativity is intrinsic to the type and does not invoke membership in a separate restricted subset.",
+      "nonvacuity": "The tuple of four zeros is admissible at n equals zero by direct substitution.",
+      "quantifiers": "The tuple has four natural-number coordinates for each fixed natural index n.",
+      "scope_and_credit": "The unweighted formula is from Sun's A349945, revision 35, line 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two equal squares in the representation at eight occupy different positions.",
+      "clause": "order",
+      "conclusion": "Each ordered representation is a single tuple, even when some entries coincide.",
+      "definitions": "The first and third positions have exponent four, and the second and fourth have exponent two.",
+      "dependencies": "Product projections preserve the original positions before natural arithmetic is performed.",
+      "hypotheses": "There is no ordering by magnitude, distinctness condition, or quotient by permutations.",
+      "nonvacuity": "The tuple zero, two, two, two represents eight and uses repeated entries.",
+      "quantifiers": "Each tuple is unpacked in the same order for every index and witness.",
+      "scope_and_credit": "The unweighted formula is from Sun's A349945, revision 35, line 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero all four nonnegative powered terms must vanish, so every coordinate is zero.",
+      "clause": "identity",
+      "conclusion": "The natural-number equality is equivalent to the source rational equality without truncation.",
+      "definitions": "The equation multiplies the integral index and the first two terms by five.",
+      "dependencies": "Only natural addition, multiplication and powers are needed; rational division is represented by the equivalent equality.",
+      "hypotheses": "Since five is positive, clearing the denominator preserves equality and forces divisibility of the numerator.",
+      "nonvacuity": "At eight the first pair contributes four and the last two contribute twenty divided by five.",
+      "quantifiers": "The relation is tested at the given index for each ordered tuple under consideration.",
+      "scope_and_credit": "The unweighted formula is from Sun's A349945, revision 35, line 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one at index zero agrees with the single tuple of four zeros.",
+      "clause": "size",
+      "conclusion": "Together with completeness, length gives the exact number of ordered tuples.",
+      "definitions": "List.Nodup means a tuple occurs at most once, while List.length counts all list entries.",
+      "dependencies": "Uses list length and absence of duplicates on a finite product of natural numbers.",
+      "hypotheses": "All admissible tuples must be members by the companion completeness condition.",
+      "nonvacuity": "For index eight a list containing only zero, two, two, two meets the cardinality claim.",
+      "quantifiers": "For each listed index there exists a list whose length is the specific listed value.",
+      "scope_and_credit": "Sun's printed 101 counts are in revision 35, lines 2 to 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero completeness requires exactly the tuple with all four coordinates zero.",
+      "clause": "complete",
+      "conclusion": "Both implications certify the list has every admissible tuple and no inadmissible tuple.",
+      "definitions": "Membership refers to the concrete list and admissibility to the cleared representation equation.",
+      "dependencies": "The bounds follow because every powered contribution is nonnegative and the sum is fixed.",
+      "hypotheses": "The constructed list is duplicate-free, and tuples have the stated ordered domains.",
+      "nonvacuity": "A bounded enumeration with a unique nonnegative residual square root constructs the list.",
+      "quantifiers": "The biconditional applies to every natural tuple, including those absent from the witness list.",
+      "scope_and_credit": "The list formalizes Sun's count definition from line 5 without changing multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin includes zero and one hundred and excludes one hundred and one.",
+      "clause": "offset",
+      "conclusion": "This covers every input from zero through one hundred exactly once.",
+      "definitions": "The natural value of the index is itself the input and data.get selects its listed count.",
+      "dependencies": "Finite indexing and list lookup link the exact count predicate to the printed data.",
+      "hypotheses": "The offset in line 19 starts at zero, so no translation of the index is needed.",
+      "nonvacuity": "The first position refers to count one at zero and the last to count twelve at one hundred.",
+      "quantifiers": "Fin data.length ranges over all and only valid positions in the 101-entry list.",
+      "scope_and_credit": "This accounts for the original zero offset in line 19 and the values in lines 2 to 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last values of this block are 1 at 0 and 5 at 31.",
+      "clause": "early",
+      "conclusion": "Each recorded value in this block equals the exact number of tuples for its index.",
+      "definitions": "The 32 consecutive entries are in printed order with no intervening unlisted index.",
+      "dependencies": "The ordered list is checked against the fixed text and the bounded residual-square enumeration.",
+      "hypotheses": "The common admissibility equation applies throughout this block of nonnegative indices.",
+      "nonvacuity": "The value 1 at index 0 is positive and was independently reproduced by finite enumeration.",
+      "quantifiers": "The list supplies exactly one specified count for each index from 0 through 31.",
+      "scope_and_credit": "These entries are precisely line 2 of Sun's fixed 35th revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last values of this block are 4 at 32 and 10 at 61.",
+      "clause": "middle",
+      "conclusion": "Each recorded value in this block equals the exact number of tuples for its index.",
+      "definitions": "The 30 consecutive entries are in printed order with no intervening unlisted index.",
+      "dependencies": "The ordered list is checked against the fixed text and the bounded residual-square enumeration.",
+      "hypotheses": "The common admissibility equation applies throughout this block of nonnegative indices.",
+      "nonvacuity": "The value 4 at index 32 is positive and was independently reproduced by finite enumeration.",
+      "quantifiers": "The list supplies exactly one specified count for each index from 32 through 61.",
+      "scope_and_credit": "These entries are precisely line 3 of Sun's fixed 35th revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last values of this block are 17 at 62 and 12 at 100.",
+      "clause": "late",
+      "conclusion": "Each recorded value in this block equals the exact number of tuples for its index.",
+      "definitions": "The 39 consecutive entries are in printed order with no intervening unlisted index.",
+      "dependencies": "The ordered list is checked against the fixed text and the bounded residual-square enumeration.",
+      "hypotheses": "The common admissibility equation applies throughout this block of nonnegative indices.",
+      "nonvacuity": "The value 17 at index 62 is positive and was independently reproduced by finite enumeration.",
+      "quantifiers": "The list supplies exactly one specified count for each index from 62 through 100.",
+      "scope_and_credit": "These entries are precisely line 4 of Sun's fixed 35th revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5db2f0a6a506cd8a2d671e8fab3677c6fc5aa87067b9dfa8ef31272a8b1325d4",
+  "repository": "lean4human/L4H-20261225-092338-1D68-SunFifthPairCounts",
+  "reviewer_operation": "site-review-3j3NSYfs0QczumvBKIpyW3tgAskX9kT6ZiThVkZoc30",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Revision 35, lines 2 through 5 and 19, fixes the ordered nonnegative representation rule, 101 counts and starting index zero. The target checks the exact admissible set by duplicate-free exhaustive list witnesses, with each list length equal to the printed count.",
+  "source_digest": "76fb71cc2a3c4af585cbccacefad643388de73531f066f39a71e202f7f4cceec",
+  "target_id": "proposition"
+}
