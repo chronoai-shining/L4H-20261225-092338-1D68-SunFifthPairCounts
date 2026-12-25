@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a,b,c,d nonnegative integers",
+      "id": "domain",
+      "lean_fragment": "t : Nat × Nat × Nat × Nat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a,b,c,d",
+      "id": "order",
+      "lean_fragment": "let (a, b, c, d) := t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a^4 + b^2 + (c^4 + d^2)/5",
+      "id": "identity",
+      "lean_fragment": "5 * n = 5 * (a ^ 4 + b ^ 2) + c ^ 4 + d ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of ways",
+      "id": "size",
+      "lean_fragment": "ts.Nodup ∧ ts.length = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of ways",
+      "id": "complete",
+      "lean_fragment": "t ∈ ts ↔ sunFifthPair n t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of ways",
+      "id": "offset",
+      "lean_fragment": "∀ i : Fin data.length, sunExact i.val (data.get i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1,3,4,3,3,6,7,3,1,4,5,4,2,3,8,5,3,9,10,6,7,11,10,3,2,6,8,9,3,9,16,5,",
+      "id": "early",
+      "lean_fragment": "1,3,4,3,3,6,7,3,1,4,5,4,2,3,8,5,3,9,10,6,7,11,10,3,2,6,8,9,3,9,16,5,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4,11,9,7,9,9,12,7,2,8,11,7,2,11,14,4,3,10,10,9,8,9,21,9,3,9,5,7,4,10,",
+      "id": "middle",
+      "lean_fragment": "4,11,9,7,9,9,12,7,2,8,11,7,2,11,14,4,3,10,10,9,8,9,21,9,3,9,5,7,4,10,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "17,8,3,15,15,9,9,16,20,5,3,5,7,11,3,11,18,4,6,22,18,11,14,15,19,10,2,9,16,10,3,9,16,11,7,19,16,13,12",
+      "id": "late",
+      "lean_fragment": "17,8,3,15,15,9,9,16,20,5,3,5,7,11,3,11,18,4,6,22,18,11,14,15,19,10,2,9,16,10,3,9,16,11,7,19,16,13,12",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-9ceeaeb98b752040f3683b17926defdcafbf9d20",
+  "reading": {
+    "en": {
+      "contribution": "The table specifies the full counts even where the known bounds guarantee only two distinct tuples.",
+      "credit": "Zhi-Wei Sun gave the table and the first conjecture. JeremyDevs formalized the counting rule. ordinarybob established scaling, and Cameron-Lyons and k-karthik-pai gave bounds in finite ranges. Smaran Reddy Damugatla reports a computational check of existence.",
+      "motivation": "The denominator distinguishes the two positions of each exponent.",
+      "statement": "For each nonnegative integer $n$, let $r(n)$ count the ordered quadruples $(a,b,c,d)$ of nonnegative integers satisfying\n$$n=a^4+b^2+\\frac{c^4+d^2}{5}.$$\n\nFor $0\\le n\\le100$ the counts in order are as follows.\n\n$(r(0),\\ldots,r(9))=(1,3,4,3,3,6,7,3,1,4)$  \n$(r(10),\\ldots,r(19))=(5,4,2,3,8,5,3,9,10,6)$  \n$(r(20),\\ldots,r(29))=(7,11,10,3,2,6,8,9,3,9)$  \n$(r(30),\\ldots,r(39))=(16,5,4,11,9,7,9,9,12,7)$  \n$(r(40),\\ldots,r(49))=(2,8,11,7,2,11,14,4,3,10)$  \n$(r(50),\\ldots,r(59))=(10,9,8,9,21,9,3,9,5,7)$  \n$(r(60),\\ldots,r(69))=(4,10,17,8,3,15,15,9,9,16)$  \n$(r(70),\\ldots,r(79))=(20,5,3,5,7,11,3,11,18,4)$  \n$(r(80),\\ldots,r(89))=(6,22,18,11,14,15,19,10,2,9)$  \n$(r(90),\\ldots,r(99))=(16,10,3,9,16,11,7,19,16,13)$  \n$r(100)=12$",
+      "title": "Counting representations by two fourth powers and two squares with denominator five"
+    },
+    "zh": {
+      "contribution": "已有的下界只保证某些下标有两种不同的表示，数表则给出各个下标的准确计数。",
+      "credit": "孙智伟给出数表并提出第一个猜想。JeremyDevs 写出计数的形式定义，ordinarybob 给出缩放关系，Cameron-Lyons 和 k-karthik-pai 给出有限范围内的下界。Smaran Reddy Damugatla 报告了存在性的计算检验。",
+      "motivation": "分母使相同幂次的两项具有不同的权重。",
+      "statement": "对每个非负整数 $n$，令 $r(n)$ 为满足下式的非负整数有序四元组 $(a,b,c,d)$ 的个数。\n$$n=a^4+b^2+\\frac{c^4+d^2}{5}.$$\n\n当 $0\\le n\\le100$ 时，计数按下标递增依次为\n\n$(r(0),\\ldots,r(9))=(1,3,4,3,3,6,7,3,1,4)$  \n$(r(10),\\ldots,r(19))=(5,4,2,3,8,5,3,9,10,6)$  \n$(r(20),\\ldots,r(29))=(7,11,10,3,2,6,8,9,3,9)$  \n$(r(30),\\ldots,r(39))=(16,5,4,11,9,7,9,9,12,7)$  \n$(r(40),\\ldots,r(49))=(2,8,11,7,2,11,14,4,3,10)$  \n$(r(50),\\ldots,r(59))=(10,9,8,9,21,9,3,9,5,7)$  \n$(r(60),\\ldots,r(69))=(4,10,17,8,3,15,15,9,9,16)$  \n$(r(70),\\ldots,r(79))=(20,5,3,5,7,11,3,11,18,4)$  \n$(r(80),\\ldots,r(89))=(6,22,18,11,14,15,19,10,2,9)$  \n$(r(90),\\ldots,r(99))=(16,10,3,9,16,11,7,19,16,13)$  \n$r(100)=12$",
+      "title": "分母为五的两个四次幂与两个平方的表示数"
+    }
+  },
+  "repository": "lean4human/L4H-20261225-092338-1D68-SunFifthPairCounts",
+  "review_scope": {
+    "boundary_cases": "The initial index is zero and the final index is one hundred.",
+    "correspondence": {
+      "conclusion": "The number of admissible tuples equals each displayed entry.",
+      "correspondence": "Multiplication by the specified positive denominator enforces exact division. List membership is equivalent to admissibility. No tuple is repeated and the length gives the count. The list position is the input itself.",
+      "definitions": "The index and all four coordinates are nonnegative integers. Tuples are ordered and repetitions are allowed.",
+      "hypotheses": "The first one hundred and one nonnegative integers.",
+      "reviewer": "site-review-3j3NSYfs0QczumvBKIpyW3tgAskX9kT6ZiThVkZoc30",
+      "scope": "The initial index is zero and the final index is one hundred.",
+      "source_statement": "For each nonnegative integer $n$, let $r(n)$ count the ordered quadruples $(a,b,c,d)$ of nonnegative integers satisfying\n$$n=a^4+b^2+\\frac{c^4+d^2}{5}.$$\n\nFor $0\\le n\\le100$ the counts in order are as follows.\n\n$(r(0),\\ldots,r(9))=(1,3,4,3,3,6,7,3,1,4)$  \n$(r(10),\\ldots,r(19))=(5,4,2,3,8,5,3,9,10,6)$  \n$(r(20),\\ldots,r(29))=(7,11,10,3,2,6,8,9,3,9)$  \n$(r(30),\\ldots,r(39))=(16,5,4,11,9,7,9,9,12,7)$  \n$(r(40),\\ldots,r(49))=(2,8,11,7,2,11,14,4,3,10)$  \n$(r(50),\\ldots,r(59))=(10,9,8,9,21,9,3,9,5,7)$  \n$(r(60),\\ldots,r(69))=(4,10,17,8,3,15,15,9,9,16)$  \n$(r(70),\\ldots,r(79))=(20,5,3,5,7,11,3,11,18,4)$  \n$(r(80),\\ldots,r(89))=(6,22,18,11,14,15,19,10,2,9)$  \n$(r(90),\\ldots,r(99))=(16,10,3,9,16,11,7,19,16,13)$  \n$r(100)=12$"
+    },
+    "dependencies": "Natural number arithmetic, powers, ordered tuples and lists.",
+    "domains": "The index and all four coordinates are nonnegative integers. Tuples are ordered and repetitions are allowed.",
+    "nonvacuity": "Four zeros give the only tuple at zero. The input eight has a unique tuple with first coordinate zero and the other three equal to two.",
+    "preparer": "site-publication-9ceeaeb98b752040f3683b17926defdcafbf9d20",
+    "reviewer": "site-review-3j3NSYfs0QczumvBKIpyW3tgAskX9kT6ZiThVkZoc30",
+    "source_sha256": "76fb71cc2a3c4af585cbccacefad643388de73531f066f39a71e202f7f4cceec",
+    "target_digest": "569eeee9020f255edfba52c46c88dd6772c16d0381b3e819fd6edb56be6c6790"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Zhi-Wei Sun, OEIS A349945, revision thirty-five, lines two through five, counts for indices zero through one hundred with offset on line nineteen.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun gave the table and the first conjecture. JeremyDevs formalized the counting rule. ordinarybob established scaling, and Cameron-Lyons and k-karthik-pai gave bounds in finite ranges. Smaran Reddy Damugatla reports a computational check of existence.",
+    "revision": "9ceeaeb98b752040f3683b17926defdcafbf9d20",
+    "sha256": "76fb71cc2a3c4af585cbccacefad643388de73531f066f39a71e202f7f4cceec"
+  },
+  "source_digest": "76fb71cc2a3c4af585cbccacefad643388de73531f066f39a71e202f7f4cceec",
+  "sources": {
+    "README.md": {
+      "sha256": "76fb71cc2a3c4af585cbccacefad643388de73531f066f39a71e202f7f4cceec"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Init\n\ndef sunFifthPair (n : Nat) (t : Nat × Nat × Nat × Nat) : Prop :=\n  let (a, b, c, d) := t\n  5 * n = 5 * (a ^ 4 + b ^ 2) + c ^ 4 + d ^ 2\n\ndef sunExact (n v : Nat) : Prop :=\n  ∃ ts : List (Nat × Nat × Nat × Nat), ts.Nodup ∧ ts.length = v ∧\n    ∀ t : Nat × Nat × Nat × Nat, t ∈ ts ↔ sunFifthPair n t\n\ndef wishpool_target_prop : Prop :=\n  let data : List Nat :=\n    [1,3,4,3,3,6,7,3,1,4,5,4,2,3,8,5,3,9,10,6,7,11,10,3,2,6,8,9,3,9,16,5,\n     4,11,9,7,9,9,12,7,2,8,11,7,2,11,14,4,3,10,10,9,8,9,21,9,3,9,5,7,4,10,\n     17,8,3,15,15,9,9,16,20,5,3,5,7,11,3,11,18,4,6,22,18,11,14,15,19,10,2,9,16,10,3,9,16,11,7,19,16,13,12]\n  ∀ i : Fin data.length, sunExact i.val (data.get i)\n",
+    "state": "preparing",
+    "target_digest": "569eeee9020f255edfba52c46c88dd6772c16d0381b3e819fd6edb56be6c6790"
+  },
+  "target_id": "proposition"
+}
